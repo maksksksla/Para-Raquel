@@ -1,0 +1,306 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff1a2d, #b3001b);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* corações de fundo */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+#hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.9);
+    text-shadow:
+        0 0 5px #fff,
+        0 0 10px #ff69b4,
+        0 0 20px #ff1493;
+    animation: flutuar linear forwards;
+    opacity: 0;
+}
+
+@keyframes flutuar {
+    0% {
+        transform: translateY(20px) scale(0.5);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-120vh) scale(1.3);
+        opacity: 0;
+    }
+}
+
+.hero,
+.galeria,
+.pedido {
+    position: relative;
+    z-index: 2;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+/* GALERIA */
+.galeria {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.galeria {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card {
+    width: 250px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.foto {
+    height: 100px;
+    height: 100px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+}
+
+.card textarea {
+    width: 100%;
+    height: 70px;
+    resize: none;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    resize: none;
+    outline: none;
+    font-family: inherit;
+}
+
+/* PEDIDO */
+.pedido {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.pedido h2 {
+    margin-bottom: 15px;
+}
+
+.pedido p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+.botoes {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#sim {
+    background: #ff4d6d;
+    color: white;
+}
+
+#sim:hover {
+    background: #ff1f4b;
+    transform: scale(1.05);
+}
+
+#nao {
+    background: #333;
+    color: white;
+}
+
+#nao:hover {
+    background: #111;
+    transform: scale(1.05);
+}
+
+/* RESULTADO */
+.resultado {
+    text-align: center;
+    padding: 60px 20px;
+    display: none;
+}
+
+.ursinho {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+/* ================= ENVELOPE ================= */
+
+.envelope-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:70px 0;
+    perspective:1200px;
+}
+
+.envelope{
+    width:420px;
+    height:320px;
+    position:relative;
+}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    bottom:0;
+    width:420px;
+    height:220px;
+    background:#ff77aa;
+    border-radius:0 0 15px 15px;
+    z-index:2;
+}
+
+.tampa{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:210px solid transparent;
+    border-right:210px solid transparent;
+    border-top:140px solid #ff5b93;
+
+    transform-origin:top;
+    transition:1s;
+    z-index:4;
+}
+
+.carta{
+    position:absolute;
+    left:20px;
+    right:20px;
+    bottom:20px;
+
+    background:#fff;
+    color:#444;
+    border-radius:15px;
+    padding:20px;
+
+    transform:translateY(110px);
+    transition:1.2s;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    z-index:1;
+}
+
+.envelope.aberto .tampa{
+    transform:rotateX(180deg);
+}
+
+.envelope.aberto .carta{
+    transform:translateY(-140px);
+    z-index:5;
+}
+.carta h2{
+    color:#ff4d88;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.carta p{
+    color:#444;
+    line-height:1.8;
+    white-space:pre-line;
+}
